@@ -12,7 +12,7 @@ This repository preserves and develops the insights from one of our favorite ear
 
 [![Watch Erik Meijer's Rx overview](https://img.youtube.com/vi/FWNTgBpltWA/hqdefault.jpg)](https://www.youtube.com/watch?v=FWNTgBpltWA)
 
-The uploaded title mentions RxJS, but the interview itself concerns the early Microsoft .NET Reactive Extensions release on DevLabs. Its discussion of LINQ, IEnumerable, IObservable, Parallel Extensions and Task<T> belongs to that historical context. RxJS inherits the central ideas of the Reactive Extensions family; its JavaScript implementation is not the original .NET implementation.
+The uploaded title mentions RxJS, but the interview itself concerns the early Microsoft .NET Reactive Extensions release on DevLabs. Its discussion of LINQ, IEnumerable, IObservable, Parallel Extensions and `Task<T>` belongs to that historical context. RxJS inherits the central ideas of the Reactive Extensions family; its JavaScript implementation is not the original .NET implementation.
 
 These are original teaching notes and a synthesis of the interview and our study session on December 5, 2026, not a verbatim transcript. Modern RxJS mappings and the Reactive Computation Model are explicitly identified as our teaching interpretations.
 
@@ -60,13 +60,13 @@ The familiar collection has two conceptual participants: a source of a sequence 
 
 | Role | Pull (.NET) | Push (.NET Rx) | JavaScript counterpart |
 |---|---|---|---|
-| Sequence description | IEnumerable<T> | IObservable<T> | Iterable<T> / Observable<T> |
-| Interaction with a sequence | IEnumerator<T> | IObserver<T> | Iterator<T> / Observer<T> |
+| Sequence description | `IEnumerable<T>` | `IObservable<T>` | `Iterable<T>` / `Observable<T>` |
+| Interaction with a sequence | `IEnumerator<T>` | `IObserver<T>` | `Iterator<T>` / `Observer<T>` |
 | Initiator of value transfer | Consumer | Producer | next() request / next(value) notification |
 | End of the sequence | MoveNext() returns false | OnCompleted() | done / complete() |
 | Failure | Iteration throws | OnError(error) | throw / error(error) |
 
-The arrows reverse at the level of value delivery. The sequence abstraction survives.
+The direction of initiation reverses: a pull consumer requests each value, while a push producer initiates each notification. The value itself still flows from producer to consumer. The sequence abstraction survives.
 
 ```text
 PULL
@@ -127,7 +127,7 @@ The significance is **knowledge reuse**: familiar computational strategies can b
 
 [04:25–04:51](https://www.youtube.com/watch?v=FWNTgBpltWA&t=265s) · [08:56–09:37](https://www.youtube.com/watch?v=FWNTgBpltWA&t=536s)
 
-At the time of the interview, Meijer describes Microsoft's Parallel Extensions (PFX) and Task<T> as the underlying concurrency technology of the early Rx implementation. He also explicitly connects the name Rx to PFX's naming inspiration and describes the team's rapid migration onto PFX.
+At the time of the interview, Meijer describes Microsoft's Parallel Extensions (PFX) and `Task<T>` as the underlying concurrency technology of the early Rx implementation. He also explicitly connects the name Rx to PFX's naming inspiration and describes the team's rapid migration onto PFX.
 
 This is an important distinction between computational description and execution infrastructure.
 
@@ -289,7 +289,7 @@ This is a conceptual teaching synthesis, not a claim that the interview formally
 | Subject | A component that both receives and distributes notifications |
 | LINQ | Language Integrated Query, a reusable sequence-query model in .NET |
 | PFX | Historical Microsoft Parallel Extensions infrastructure |
-| Task<T> | .NET abstraction for work that eventually completes with a result or failure |
+| `Task<T>` | .NET abstraction for work that eventually completes with a result or failure |
 | Sequence operator | Reusable computational transformation or coordination strategy |
 | Signal | A typed notification considered in its temporal context |
 | Concurrency | Overlapping lifetimes of computations |
