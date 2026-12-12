@@ -6,6 +6,16 @@ Rx is a compelling example of how software architecture emerges from recognizing
 
 This repository preserves and develops the insights from one of our favorite early interviews about Reactive Extensions: Erik Meijer's explanation of why the Rx team created Rx, what inspired its design, and which computational problems it was intended to solve.
 
+## Historical research references
+
+The interview below documents the origins of Reactive Extensions. Complementary FRP research is collected separately so that conceptual parallels are not mistaken for direct historical influence.
+
+| Year | Research reference | Relevance to RxJS |
+|---|---|---|
+| 2009 | [Flapjax: A Programming Language for Ajax Applications](research/flapjax-2009.md) — Meyerovich et al. | Event streams, time-varying state, reactive composition, dependency propagation and consistency |
+
+The Flapjax study connects these concepts to our [RxJS Construction Engine](https://github.com/hansschenker/rxjs-cse), while preserving the distinctions between graph-based propagation and subscription-based computation.
+
 ## The historical source
 
 **[RxJs - explained by Rx Inventor Erik Meijer](https://www.youtube.com/watch?v=FWNTgBpltWA)** — Erik Meijer in conversation with Charles, approximately 13:08.
